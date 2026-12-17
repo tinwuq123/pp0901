@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АвтоГид - помощь начинающим водителям</title>
+    <meta name="description" content="АвтоГид - гид для начинающих водителей: подбор первой машины, легендарные автомобили СССР, подготовка к экзамену и советы по вождению.">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="#home">АвтоГид</a>
+
+        <nav class="navigation">
+            <a class="active" href="#home">главная</a>
+            <a href="#about">о нас</a>
+            <a href="#cars">подбор</a>
+            <a href="#guide">подготовка</a>
+            <a class="login" href="#login">войти</a>
+        </nav>
+    </header>
+
+    <main>
+<section class="hero" id="home">
+    <div class="hero-anim" aria-hidden="true">
+        <span class="speed-line line-1"></span>
+        <span class="speed-line line-2"></span>
+        <span class="speed-line line-3"></span>
+        <span class="speed-line line-4"></span>
+        <span class="speed-line line-5"></span>
+
+        <span class="glow-dot dot-1"></span>
+        <span class="glow-dot dot-2"></span>
+        <span class="glow-dot dot-3"></span>
+
+        <svg class="road-svg" viewBox="0 0 1200 240" preserveAspectRatio="none">
+            <path class="road-dash" d="M 0 190 L 1200 190" />
+            <path class="road-dash road-dash-2" d="M 0 220 L 1200 220" />
+        </svg>
+    </div>
+
+    <div class="hero-placeholder">
+        Первая машина - без страха и лишних трат
+    </div>
+</section>
+
+        <section class="cars-section" id="cars">
+            <h1>легендарные машины СССР</h1>
+
+            <div class="carousel">
+                <button class="arrow previous" type="button" aria-label="Предыдущая машина">‹</button>
+
+                <article class="car-card">
+                    <div class="car-photo">
+                        <img src="car1.jpg" alt="ВАЗ-2101 «Жигули»">
+                    </div>
+                    <h2>ВАЗ-2101 «Жигули»</h2>
+                    <a href="#car-info">подробнее...</a>
+                </article>
+
+                <article class="car-card">
+                    <div class="car-photo">
+                        <img src="car2.webp" alt="ГАЗ-24 «Волга»">
+                    </div>
+                    <h2>ГАЗ-24 «Волга»</h2>
+                    <a href="#car-info">подробнее...</a>
+                </article>
+
+                <article class="car-card">
+                    <div class="car-photo">
+                        <img src="car3.jpg" alt="ВАЗ-2121 «Нива»">
+                    </div>
+                    <h2>ВАЗ-2121 «Нива»</h2>
+                    <a href="#car-info">подробнее...</a>
+                </article>
+
+                <article class="car-card">
+                    <div class="car-photo">
+                        <img src="car4.jpg" alt="«Москвич-412»">
+                    </div>
+                    <h2>«Москвич-412»</h2>
+                    <a href="#car-info">подробнее...</a>
+                </article>
+
+                <article class="car-card">
+                    <div class="car-photo">
+                        <img src="car5.jpg" alt="ЗАЗ-968 «Запорожец»">
+                    </div>
+                    <h2>ЗАЗ-968 «Запорожец»</h2>
+                    <a href="#car-info">подробнее...</a>
+                </article>
+
+                <article class="car-card">
+                    <div class="car-photo">
+                        <img src="car6.jpg" alt="ГАЗ-69">
+                    </div>
+                    <h2>ГАЗ-69</h2>
+                    <a href="#car-info">подробнее...</a>
+                </article>
+
+                <button class="arrow next" type="button" aria-label="Следующая машина">›</button>
+            </div>
+        </section>
+
+        <section class="video-section" id="about">
+            <div class="video-placeholder">
+                <video autoplay muted loop playsinline>
+    <source src="cars.mp4" type="video/mp4">
+</video>
+            </div>
+
+            <div class="video-bottom">
+                <p><span>АвтоГид</span> - для тех, кто не может<br class="desktop-break">
+                определиться с выбором</p>
+                <a class="primary-button" href="#cars">подобрать машину</a>
+            </div>
+        </section>
+
+        
+<section class="extra-section" id="guide">
+    <h2>Твой первый автомобиль: с чего начать?</h2>
+
+    <p class="guide-text">
+        Покупка первой машины - важный шаг для каждого начинающего водителя.
+        Как не ошибиться с выбором, на что обратить внимание при покупке
+        и как ухаживать за автомобилем? Мы собрали несколько полезных
+        рекомендаций, которые помогут сделать первые шаги в мире автомобилей
+        проще и увереннее.
+    </p>
+
+    <div class="guide-list">
+        <div class="guide-item">Как выбрать первую машину</div>
+        <div class="guide-item">На что смотреть при покупке</div>
+        <div class="guide-item">Расходы начинающего водителя</div>
+        <div class="guide-item">Уход за автомобилем</div>
+    </div>
+</section>
+
+    </main>
+
+    
+<footer class="footer" id="login">
+    <a class="logo" href="#home">АвтоГид</a>
+
+    <p>
+        АвтоГид - твой надёжный помощник в мире автомобилей.
+        Выбирай, изучай и открывай дорогу к уверенному вождению.
+        <br>
+        © 2026 АвтоГид. Информационный проект для начинающих водителей.
+    </p>
+</footer>
+
+</body>
+</html>

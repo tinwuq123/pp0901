@@ -1,0 +1,902 @@
+@import url('https://fonts.googleapis.com/css2?family=Days+One&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    overflow-x: hidden;
+    color: #080808;
+    background: #fff;
+    font-family: 'Days One', sans-serif;
+}
+
+.header {
+    height: 77px;
+    padding: 0 3.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+}
+
+.logo {
+    position: relative;
+    display: inline-block;
+    color: #080808;
+    font-size: 23px;
+    text-decoration: none;
+    white-space: nowrap;
+    z-index: 0;
+    padding-left: 4px;
+}
+
+.logo::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 154px;
+    height: 46px;
+    left: -35px;
+    top: -9px;
+    background: #ff2b45;
+    clip-path: path("M 10 45 C 18 37, 34 22, 60 12 C 86 4, 112 1, 134 9 C 138 11, 138 15, 134 17 C 120 18, 104 17, 88 18 C 62 20, 38 31, 10 45 Z");
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navigation a {
+    color: #080808;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.navigation a:hover,
+.navigation .login {
+    color: #ed1745;
+}
+
+.navigation a.active {
+    position: relative;
+    color: #080808;
+    text-shadow: 2px 2px 0 #ed1745;
+}
+
+.hero {
+    position: relative;
+    height: 240px;          
+    margin-top: 40px;      
+    padding: 12px;
+    background: #e8e8e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #ed1745;
+    z-index: 3;
+}
+
+.hero::before {
+    top: 10px;
+}
+
+.hero::after {
+    bottom: 10px;
+}
+
+.hero-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-placeholder::before,
+.hero-placeholder::after {
+    content: "";
+    position: absolute;
+    top: -17px;
+    bottom: -17px;
+    width: 3px;
+    background: #279b2c;
+    z-index: 1;
+}
+
+.hero-placeholder::before {
+    left: -7px;
+}
+
+.hero-placeholder::after {
+    right: 7px;
+}
+
+.cars-section {
+    padding: 130px 4% 150px; 
+    text-align: center;
+}
+
+.cars-section h1 {
+    margin: -20px 0 50px;
+    color: #ed1745;
+    font-size: 20px;
+}
+
+.carousel {
+    min-height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    position: relative;
+}
+
+.car-card {
+    width: 220px;
+    height: 190px;
+    padding: 16px;
+    border-radius: 20px;
+    background: #f9d5e2;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: transform .3s, opacity .3s;
+}
+
+.car-card.left-card {
+    order: 1;
+    background: #e3e3e3;
+    transform: rotate(-23deg) scale(.9);
+}
+
+.car-card.center-card {
+    order: 2;
+    background: #f9d5e2;
+    transform: scale(1);
+}
+
+.car-card.right-card {
+    order: 3;
+    background: #e3e3e3;
+    transform: rotate(23deg) scale(.9);
+}
+
+.car-card.hidden-card {
+    display: none;
+}
+
+.car-photo {
+    height: 92px;
+    margin-bottom: 18px;
+    background: #aaa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    text-align: center;
+}
+
+.car-card h2 {
+    margin: 0 0 14px;
+    font-size: 13px;
+}
+
+.car-card a {
+    color: #ed1745;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    padding: 0;
+    border: 0;
+    color: #23952d;
+    background: transparent;
+    font-size: 36px;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.previous {
+    left: 0;
+}
+
+.next {
+    right: 0;
+}
+
+.video-section {
+    position: relative;
+    min-height: 450px;
+    padding: 25px 5% 22px;
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: #d9d9d9;
+}
+
+.video-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    display: block;
+    z-index: 0;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.video-placeholder video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    display: block;
+    border-radius: 0;
+}
+
+.video-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.05) 0%,
+        rgba(0, 0, 0, 0.55) 100%
+    );
+    pointer-events: none;
+}
+
+.video-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.video-bottom p {
+    margin: 0;
+    max-width: 430px;
+    font-size: 22px;
+    line-height: 1.35;
+    color: #fff;
+}
+
+.video-bottom p span {
+    color: #ff3854;
+}
+
+.primary-button {
+    padding: 13px 20px;
+    border-radius: 15px;
+    color: #080808;
+    background: #ff3854;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.primary-button:hover {
+    background: #f21e43;
+}
+
+.extra-section {
+    min-height: 220px;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.extra-section h2 {
+    margin: 0 auto;
+    font-size: 21px;
+}
+
+.footer {
+    min-height: 110px;
+    padding: 20px 4%;
+    background: #fbe7ee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 15px;
+}
+
+@media (max-width: 700px) {
+    .header {
+        height: 77px;
+        padding: 0 18px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .navigation {
+        gap: 12px;
+    }
+
+    .navigation a {
+        font-size: 11px;
+    }
+
+    .carousel {
+        min-height: 190px;
+        gap: 5%;
+    }
+
+    .car-card {
+        width: 31%;
+        height: 155px;
+        padding: 10px;
+        border-radius: 15px;
+    }
+
+    .car-card.center-card {
+        width: 24%;
+        height: 145px;
+    }
+
+    .car-card.left-card,
+    .car-card.right-card {
+        height: 170px;
+    }
+
+    .car-photo {
+        height: 55px;
+        margin-bottom: 12px;
+        font-size: 9px;
+    }
+
+    .car-card h2,
+    .car-card a {
+        font-size: 9px;
+    }
+
+    .arrow {
+        font-size: 28px;
+    }
+
+    .video-section {
+    min-height: 350px;
+    padding: 20px;
+}
+
+    .video-placeholder {
+        min-height: 0;
+        font-size: 0;
+    }
+
+    .video-bottom p {
+        font-size: 17px;
+    }
+
+    .primary-button {
+        padding: 11px 13px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navigation {
+        gap: 10px;
+    }
+
+    .navigation a {
+        font-size: 10px;
+    }
+
+    .navigation a:nth-child(2),
+    .navigation a:nth-child(4) {
+        display: none;
+    }
+
+    .cars-section {
+        padding: 62px 8px 85px;
+    }
+
+    .cars-section h1 {
+        font-size: 14px;
+    }
+
+    .carousel {
+        gap: 5.2%;
+    }
+
+    .car-card {
+        padding: 10px;
+    }
+
+    .car-card h2,
+    .car-card a {
+        font-size: 8px;
+    }
+
+    .video-bottom {
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    .video-bottom p {
+        font-size: 16px;
+        line-height: 1.25;
+    }
+
+    .desktop-break {
+        display: none;
+    }
+
+    .primary-button {
+        padding: 10px 9px;
+        font-size: 9px;
+    }
+
+    .extra-section {
+        min-height: 220px;
+        padding: 80px 20px;
+    }
+
+    .extra-section h2 {
+        font-size: 17px;
+    }
+
+    .footer {
+        min-height: 110px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .footer p {
+        align-self: center;
+        font-size: 13px;
+    }
+}
+
+@media (min-width: 1200px) {
+    body {
+        max-width: none;
+    }
+
+    .header {
+        height: 106px;
+    }
+
+    .logo {
+        font-size: 33px;
+    }
+
+    .logo::before {
+        transform: scale(1.36);
+        transform-origin: left center;
+    }
+
+    .navigation {
+        gap: 34px;
+    }
+
+    .navigation a {
+        font-size: 19px;
+    }
+
+    .hero {
+        height: 190px;
+        padding: 17px;
+    }
+
+    .hero-placeholder {
+        font-size: 22px;
+    }
+
+    .hero-placeholder::before,
+    .hero-placeholder::after {
+        width: 4px;
+    }
+
+    .cars-section {
+    padding: 160px 4% 200px;
+}
+
+    .cars-section h1 {
+        margin-bottom: 32px;
+        font-size: 30px;
+        margin: -50px 0 90px;
+    }
+
+    .carousel {
+        min-height: 265px;
+        gap: 38px;
+    }
+
+    .car-card {
+        width: 318px;
+        height: 276px;
+        padding: 23px;
+        border-radius: 25px;
+    }
+
+    .car-photo {
+        height: 127px;
+        margin-bottom: 23px;
+        font-size: 16px;
+    }
+
+    .car-card h2 {
+        margin-bottom: 19px;
+        font-size: 19px;
+    }
+
+    .car-card a {
+        font-size: 18px;
+    }
+
+    .arrow {
+        font-size: 49px;
+    }
+
+    .video-section {
+    min-height: 600px;
+    padding: 34px 5% 30px;
+    border-radius: 28px;
+}
+
+    .video-placeholder {
+        min-height: 0;
+        font-size: 0;
+    }
+
+    .video-bottom {
+        gap: 28px;
+    }
+
+    .video-bottom p {
+        max-width: 590px;
+        font-size: 31px;
+    }
+
+    .primary-button {
+        padding: 18px 28px;
+        border-radius: 19px;
+        font-size: 18px;
+    }
+
+    .extra-section {
+        min-height: 307px;
+        padding: 106px 20px;
+    }
+
+    .extra-section h2 {
+        font-size: 29px;
+    }
+
+    .footer {
+        min-height: 154px;
+        padding: 28px 4%;
+    }
+
+    .footer p {
+        font-size: 20px;
+    }
+}
+
+@media (min-width: 701px) {
+    body {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        zoom: 1;
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        width: 100%;
+        max-width: 1600px;
+        zoom: 1;
+    }
+}
+
+@media (min-width: 701px) {
+    html {
+        overflow-x: hidden;
+    }
+
+    body {
+        width: calc(100vw / 1.08);
+        max-width: none;
+        margin: 0;
+        zoom: 1.08;
+    }
+}
+
+.car-card {
+    transition: transform 0.35s ease, opacity 0.35s ease, background 0.35s ease;
+    will-change: transform, opacity;
+}
+
+.car-card.hidden-card {
+    display: flex;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transform: scale(0.6) rotate(0deg);
+}
+
+.car-card.left-card {
+    opacity: 1;
+    pointer-events: auto;
+    position: relative;
+    transform: rotate(-23deg) scale(0.9);
+}
+
+.car-card.center-card {
+    opacity: 1;
+    pointer-events: auto;
+    position: relative;
+    transform: rotate(0deg) scale(1);
+}
+
+.car-card.right-card {
+    opacity: 1;
+    pointer-events: auto;
+    position: relative;
+    transform: rotate(23deg) scale(0.9);
+}
+
+.car-card.entering-right {
+    animation: slideInRight 0.35s ease forwards;
+}
+
+.car-card.entering-left {
+    animation: slideInLeft 0.35s ease forwards;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(80px) rotate(40deg) scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(23deg) scale(0.9);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-80px) rotate(-40deg) scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(-23deg) scale(0.9);
+    }
+}
+
+.car-card.leaving-left {
+    animation: slideOutLeft 0.35s ease forwards;
+}
+
+.car-card.leaving-right {
+    animation: slideOutRight 0.35s ease forwards;
+}
+
+@keyframes slideOutLeft {
+    from {
+        opacity: 1;
+        transform: rotate(-23deg) scale(0.9);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-80px) rotate(-40deg) scale(0.7);
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        opacity: 1;
+        transform: rotate(23deg) scale(0.9);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(80px) rotate(40deg) scale(0.7);
+    }
+}
+
+.car-photo {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.car-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.extra-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.guide-text {
+    max-width: 720px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #333;
+}
+
+.guide-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.guide-item {
+    padding: 10px 18px;
+    border-radius: 14px;
+    background: #fbe7ee;
+    color: #ed1745;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: background .25s, color .25s;
+    cursor: default;
+}
+
+.guide-item:hover {
+    background: #279b2c;
+    color: #fff;
+}
+
+.footer p {
+    max-width: 640px;
+    text-align: center;
+    line-height: 1.4;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #555;
+}
+
+@media (min-width: 1200px) {
+    .guide-text { font-size: 21px; }
+    .guide-item { font-size: 18px; padding: 14px 24px; }
+    .footer p { font-size: 15px; }
+}
+
+@media (max-width: 700px) {
+    .guide-text { font-size: 14px; padding: 0 6px; }
+    .guide-item { font-size: 12px; padding: 8px 14px; }
+    .footer p { font-size: 12px; }
+}
+
+.hero-anim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hero-anim .speed-line {
+    position: absolute;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, transparent, #ff3854, #ffd166, transparent);
+    filter: blur(1px);
+    opacity: 0;
+    animation: flyLine 2.8s linear infinite;
+}
+
+.hero-anim .line-1 { top: 18%; width: 200px; animation-delay: 0s;   animation-duration: 2.4s; }
+.hero-anim .line-2 { top: 34%; width: 150px; animation-delay: .6s;  animation-duration: 3.1s; background: linear-gradient(90deg, transparent, #3ad1ff, #fff, transparent); }
+.hero-anim .line-3 { top: 52%; width: 260px; animation-delay: 1.2s; animation-duration: 2.7s; }
+.hero-anim .line-4 { top: 68%; width: 180px; animation-delay: .3s;  animation-duration: 3.4s; background: linear-gradient(90deg, transparent, #7cff6b, #fff, transparent); }
+.hero-anim .line-5 { top: 82%; width: 230px; animation-delay: 1.6s; animation-duration: 2.9s; }
+
+@keyframes flyLine {
+    0%   { transform: translateX(120%); opacity: 0; }
+    15%  { opacity: .9; }
+    85%  { opacity: .9; }
+    100% { transform: translateX(-120%); opacity: 0; }
+}
+
+.hero-anim .glow-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, #ff3854 45%, transparent 70%);
+    box-shadow: 0 0 16px 5px rgba(255, 56, 84, .55);
+    animation: floatDot 4s ease-in-out infinite;
+}
+
+.hero-anim .dot-1 { top: 25%; left: 12%; animation-delay: 0s; }
+.hero-anim .dot-2 { top: 60%; left: 78%; animation-delay: 1.2s; background: radial-gradient(circle, #fff 0%, #3ad1ff 45%, transparent 70%); box-shadow: 0 0 16px 5px rgba(58, 209, 255, .55); }
+.hero-anim .dot-3 { top: 78%; left: 40%; animation-delay: 2.1s; background: radial-gradient(circle, #fff 0%, #7cff6b 45%, transparent 70%); box-shadow: 0 0 16px 5px rgba(124, 255, 107, .5); }
+
+@keyframes floatDot {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: .7; }
+    50%      { transform: translate(16px, -10px) scale(1.25); opacity: 1; }
+}
+
+.hero-anim .road-svg {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    opacity: .5;
+}
+
+.hero-anim .road-dash {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 4;
+    stroke-dasharray: 30 26;
+    animation: dashMove 1.1s linear infinite;
+}
+
+.hero-anim .road-dash-2 {
+    stroke: #ff3854;
+    stroke-width: 3;
+    stroke-dasharray: 16 30;
+    animation-duration: 1.6s;
+}
+
+@keyframes dashMove {
+    from { stroke-dashoffset: 0; }
+    to   { stroke-dashoffset: -56; }
+}
