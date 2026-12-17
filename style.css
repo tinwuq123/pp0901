@@ -900,3 +900,612 @@ body {
     from { stroke-dashoffset: 0; }
     to   { stroke-dashoffset: -56; }
 }
+
+.about-hero {
+    min-height: 390px;
+    margin-top: 40px;
+    padding: 60px 8%;
+    background: #e8e8e8;
+    border-top: 5px solid #ed1745;
+    border-bottom: 5px solid #ed1745;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+}
+
+.about-hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.about-label,
+.about-info-title span,
+.reviews-heading span {
+    color: #ed1745;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.about-hero h1 {
+    max-width: 600px;
+    font-size: 42px;
+    line-height: 1.25;
+    margin: 20px 0;
+}
+
+.about-hero-content > p:not(.about-label) {
+    max-width: 550px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #444;
+}
+
+.about-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 24px;
+    background: #ed1745;
+    color: white;
+    border-radius: 13px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.about-button:hover {
+    background: #279b2c;
+}
+
+.about-decoration {
+    width: 280px;
+    height: 280px;
+    border: 12px solid #ed1745;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-right: 5%;
+    transform: rotate(-15deg);
+    box-shadow: 12px 12px 0 #bdbdbd;
+}
+
+.steering-wheel {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: #ed1745;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    transform: rotate(15deg);
+}
+
+.decoration-line {
+    position: absolute;
+    width: 12px;
+    height: 100px;
+    background: #ed1745;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.decoration-dot {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #279b2c;
+    top: 20px;
+    right: 5px;
+}
+
+.about-info {
+    padding: 100px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.about-info-title h2 {
+    font-size: 32px;
+    margin-top: 18px;
+}
+
+.about-description {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #444;
+}
+
+.about-features {
+    padding: 80px 7%;
+    background: #f3f3f3;
+    text-align: center;
+}
+
+.about-features > h2,
+.about-stats > h2 {
+    font-size: 30px;
+    margin: 0 0 45px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    min-height: 245px;
+    padding: 25px 20px;
+    border-radius: 20px;
+    text-align: left;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-9px) rotate(-1deg);
+}
+
+.feature-red {
+    background: #f9d5e2;
+}
+
+.feature-gray {
+    background: #dedede;
+}
+
+.feature-number {
+    font-size: 35px;
+    color: #ed1745;
+}
+
+.feature-card h3 {
+    font-size: 19px;
+    margin: 25px 0 12px;
+}
+
+.feature-card p {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #444;
+}
+
+.about-motto {
+    margin: 80px 5%;
+    min-height: 300px;
+    padding: 55px 20px;
+    background: #ed1745;
+    color: white;
+    text-align: center;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-motto p {
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+
+.about-motto h2 {
+    font-size: 32px;
+    line-height: 1.4;
+}
+
+.about-motto span {
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.about-stats {
+    padding: 60px 7% 100px;
+    text-align: center;
+}
+
+.stats-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-item {
+    padding: 30px 15px;
+    background: #fbe7ee;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.stat-item strong {
+    font-size: 45px;
+    color: #ed1745;
+}
+
+.stat-item span {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    color: #444;
+}
+
+.reviews-section {
+    padding: 90px 7%;
+    background: #f3f3f3;
+}
+
+.reviews-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.reviews-heading h2 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.reviews-heading p {
+    font-family: Arial, sans-serif;
+    color: #555;
+    font-size: 16px;
+}
+
+.reviews-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.review-card {
+    min-height: 255px;
+    padding: 25px;
+    background: white;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.review-highlight {
+    background: #f9d5e2;
+}
+
+.review-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.review-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #ed1745;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.review-top h3 {
+    margin: 0 0 5px;
+    font-size: 15px;
+}
+
+.review-top div span {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #666;
+}
+
+.review-top strong {
+    color: #ed1745;
+    margin-left: auto;
+    font-size: 13px;
+}
+
+.review-card > p {
+    font-family: Arial, sans-serif;
+    color: #444;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.review-number {
+    color: #ed1745;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.about-end {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.about-end h2 {
+    font-size: 30px;
+}
+
+.about-end p {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    color: #555;
+}
+
+@media (min-width: 1200px) {
+    .about-hero {
+        min-height: 500px;
+    }
+
+    .about-hero h1 {
+        font-size: 55px;
+    }
+
+    .about-decoration {
+        width: 340px;
+        height: 340px;
+    }
+
+    .about-info {
+        padding-top: 130px;
+        padding-bottom: 130px;
+    }
+
+    .feature-card {
+        min-height: 280px;
+        padding: 30px;
+    }
+
+    .review-card {
+        min-height: 290px;
+        padding: 30px;
+    }
+}
+
+@media (max-width: 900px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reviews-list {
+        grid-template-columns: 1fr;
+    }
+
+    .about-decoration {
+        width: 200px;
+        height: 200px;
+        flex-shrink: 0;
+    }
+
+    .about-info {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 700px) {
+    .about-hero {
+        min-height: 350px;
+        padding: 40px 6%;
+    }
+
+    .about-hero h1 {
+        font-size: 27px;
+    }
+
+    .about-hero-content > p:not(.about-label) {
+        font-size: 14px;
+    }
+
+    .about-decoration {
+        display: none;
+    }
+
+    .about-info {
+        padding: 60px 7%;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .about-info-title h2 {
+        font-size: 25px;
+    }
+
+    .about-description {
+        font-size: 15px;
+    }
+
+    .about-features {
+        padding: 60px 5%;
+    }
+
+    .about-features > h2,
+    .about-stats > h2 {
+        font-size: 23px;
+    }
+
+    .feature-grid {
+        gap: 12px;
+    }
+
+    .feature-card {
+        min-height: 220px;
+        padding: 16px;
+    }
+
+    .feature-card h3 {
+        font-size: 14px;
+    }
+
+    .feature-card p {
+        font-size: 12px;
+    }
+
+    .about-motto {
+        margin: 50px 4%;
+        min-height: 240px;
+    }
+
+    .about-motto h2 {
+        font-size: 22px;
+    }
+
+    .about-stats {
+        padding: 50px 5%;
+    }
+
+    .stats-list {
+        grid-template-columns: 1fr;
+    }
+
+    .reviews-section {
+        padding: 60px 5%;
+    }
+
+    .reviews-heading h2 {
+        font-size: 25px;
+    }
+
+    .about-end {
+        padding: 60px 15px;
+    }
+
+    .about-end h2 {
+        font-size: 22px;
+    }
+
+    .about-end p {
+        font-size: 14px;
+    }
+}
+
+.stat-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.4;
+    filter: grayscale(40%) contrast(1.1);
+    z-index: 0;
+    pointer-events: none;
+    transition: opacity .35s ease, transform .5s ease;
+}
+
+.stat-item strong,
+.stat-item span {
+    position: relative;
+    z-index: 1;
+}
+
+.stat-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        to bottom,
+        rgba(251, 231, 238, 0.35),
+        rgba(251, 231, 238, 0.55)
+    );
+    pointer-events: none;
+}
+
+.stat-item strong,
+.stat-item span {
+    z-index: 2;
+}
+
+.feature-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-bg {
+    position: absolute;
+    z-index: 0;
+    width: 78%;
+    max-width: 210px;
+    height: auto;
+    opacity: 0.35;
+    object-fit: contain;
+    pointer-events: none;
+    filter: grayscale(30%) contrast(1.05);
+    transition: opacity .35s ease, transform .45s ease;
+}
+
+.feature-bg-1 {
+    right: -18px;
+    bottom: -12px;
+    transform: rotate(-8deg) scale(1.05);
+}
+
+.feature-bg-2 {
+    left: -22px;
+    bottom: -18px;
+    transform: rotate(6deg) scale(1.1);
+}
+
+.feature-bg-3 {
+    right: -16px;
+    top: 12px;
+    transform: rotate(5deg) scale(0.95);
+}
+
+.feature-bg-4 {
+    left: -14px;
+    bottom: -14px;
+    transform: rotate(-5deg) scale(1.08);
+}
+
+.feature-card:hover .feature-bg {
+    opacity: 0.55;
+    transform: scale(1.12) rotate(0deg);
+}
+
+.feature-card .feature-number,
+.feature-card h3,
+.feature-card p {
+    position: relative;
+    z-index: 1;
+}
+
+.feature-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.35) 0%,
+        rgba(255, 255, 255, 0.05) 60%,
+        rgba(255, 255, 255, 0.25) 100%
+    );
+    pointer-events: none;
+}
+
+.feature-card .feature-number,
+.feature-card h3,
+.feature-card p {
+    z-index: 2;
+}
