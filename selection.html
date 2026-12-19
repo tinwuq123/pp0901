@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подбор первой машины - АвтоГид</title>
+    <meta name="description" content="Подбери первую машину с помощью АвтоГида.">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="index.html">АвтоГид</a>
+        <nav class="navigation">
+            <a href="index.html">главная</a>
+            <a href="about.html">о нас</a>
+            <a class="active" href="selection.html">подбор</a>
+            <a href="index.html#guide">подготовка</a>
+            <a class="login" href="index.html#login">войти</a>
+        </nav>
+    </header>
+
+    <main class="selection-page">
+        <section class="pick-hero">
+            <div class="pick-hero-grid" aria-hidden="true"></div>
+            <div class="pick-hero-text">
+                <span class="pick-label">АВТОГИД / ПЕРСОНАЛЬНЫЙ ПОДБОР</span>
+                <h1>Твоя первая.<br><em>Твоя история.</em></h1>
+                <p>Не просто список машин. Найдём автомобиль под твой ритм жизни, привычки и бюджет.</p>
+                <a href="#picker" class="pick-start">СОБРАТЬ СВОЙ МАРШРУТ <span>↘</span></a>
+            </div>
+            <div class="pick-hero-art" aria-hidden="true">
+                <div class="hero-number">01</div>
+                <div class="hero-stamp">FIRST<br>DRIVE</div>
+                <div class="hero-track"><span></span><span></span><span></span></div>
+                <div class="hero-caption">ТВОЙ СТАРТ<br>НАЧИНАЕТСЯ ЗДЕСЬ</div>
+            </div>
+            <div class="hero-bottomline"><span>DRIVE YOUR WAY</span><span>RIGA · 2026</span></div>
+        </section>
+
+        <section class="picker-section" id="picker">
+            <div class="picker-heading">
+                <span class="section-kicker">02 / НАСТРОЙКИ</span>
+                <h2>Сначала - немного о тебе.</h2>
+                <p>Семь коротких вопросов помогут сузить выбор. Отвечай интуитивно - идеальных ответов здесь нет.</p>
+            </div>
+
+            <form class="picker-form" id="carPicker">
+                <div class="picker-progress"><span>ТВОИ ОТВЕТЫ</span><span>7 ВОПРОСОВ</span><div><i></i></div></div>
+
+                <div class="question-card">
+                    <span class="question-number">01</span><div class="question-content">
+                        <h3>Какой бюджет на покупку?</h3><p>Оставь небольшой запас на оформление и первые расходы.</p>
+                        <div class="choice-grid">
+                            <label class="choice-card"><input type="radio" name="budget" value="500000" required><b>до 500 тыс.</b><small>бережный старт</small></label>
+                            <label class="choice-card"><input type="radio" name="budget" value="1000000"><b>500 тыс. – 1 млн</b><small>больше выбора</small></label>
+                            <label class="choice-card"><input type="radio" name="budget" value="1500000"><b>1 – 1,5 млн</b><small>комфортный сегмент</small></label>
+                            <label class="choice-card"><input type="radio" name="budget" value="2500000"><b>от 1,5 млн</b><small>широкий выбор</small></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card"><span class="question-number">02</span><div class="question-content">
+                    <h3>Где будешь ездить чаще?</h3><p>Выбери свой привычный маршрут.</p>
+                    <div class="choice-grid choice-grid-three">
+                        <label class="choice-card"><input type="radio" name="drive" value="city" required><b>Город</b><small>пробки и парковки</small></label>
+                        <label class="choice-card"><input type="radio" name="drive" value="highway"><b>Трасса</b><small>дальние поездки</small></label>
+                        <label class="choice-card"><input type="radio" name="drive" value="both"><b>И там, и там</b><small>разные маршруты</small></label>
+                    </div>
+                </div></div>
+
+                <div class="question-card"><span class="question-number">03</span><div class="question-content">
+                    <h3>Какая коробка передач?</h3><p>Можно выбрать оба варианта, если пока не определился.</p>
+                    <div class="choice-grid choice-grid-three">
+                        <label class="choice-card"><input type="radio" name="gearbox" value="manual" required><b>Механика</b><small>больше контроля</small></label>
+                        <label class="choice-card"><input type="radio" name="gearbox" value="automatic"><b>Автомат</b><small>проще в потоке</small></label>
+                        <label class="choice-card"><input type="radio" name="gearbox" value="any"><b>Неважно</b><small>рассмотрю всё</small></label>
+                    </div>
+                </div></div>
+
+                <div class="question-card"><span class="question-number">04</span><div class="question-content">
+                    <h3>Насколько важна экономичность?</h3><p>Учитываем топливо и повседневные расходы.</p>
+                    <div class="choice-grid choice-grid-three">
+                        <label class="choice-card"><input type="radio" name="economy" value="high" required><b>Очень важна</b><small>хочу экономить</small></label>
+                        <label class="choice-card"><input type="radio" name="economy" value="medium"><b>Желательна</b><small>разумный баланс</small></label>
+                        <label class="choice-card"><input type="radio" name="economy" value="low"><b>Не главное</b><small>важнее комфорт</small></label>
+                    </div>
+                </div></div>
+
+                <div class="question-card"><span class="question-number">05</span><div class="question-content">
+                    <h3>Какой кузов тебе нравится?</h3><p>Выбери форму, которая ближе по стилю и удобству.</p>
+                    <div class="choice-grid choice-grid-three">
+                        <label class="choice-card"><input type="radio" name="body" value="sedan" required><b>Седан</b><small>классика</small></label>
+                        <label class="choice-card"><input type="radio" name="body" value="hatch"><b>Хэтчбек</b><small>компактный</small></label>
+                        <label class="choice-card"><input type="radio" name="body" value="any"><b>Любой</b><small>главное - машина</small></label>
+                    </div>
+                </div></div>
+
+                <div class="question-card"><span class="question-number">06</span><div class="question-content">
+                    <h3>Сколько человек обычно будет в салоне?</h3><p>Это поможет понять, насколько важен простор.</p>
+                    <div class="choice-grid choice-grid-three">
+                        <label class="choice-card"><input type="radio" name="passengers" value="one" required><b>1–2 человека</b><small>обычно один / вдвоём</small></label>
+                        <label class="choice-card"><input type="radio" name="passengers" value="family"><b>3–4 человека</b><small>часто с пассажирами</small></label>
+                        <label class="choice-card"><input type="radio" name="passengers" value="many"><b>5 и больше</b><small>нужно больше места</small></label>
+                    </div>
+                </div></div>
+
+                <div class="question-card"><span class="question-number">07</span><div class="question-content">
+                    <h3>Что для тебя важнее всего?</h3><p>Последний штрих - главный приоритет.</p>
+                    <div class="choice-grid choice-grid-three">
+                        <label class="choice-card"><input type="radio" name="priority" value="reliability" required><b>Надёжность</b><small>меньше сюрпризов</small></label>
+                        <label class="choice-card"><input type="radio" name="priority" value="comfort"><b>Комфорт</b><small>приятно каждый день</small></label>
+                        <label class="choice-card"><input type="radio" name="priority" value="style"><b>Внешний вид</b><small>нравится с первого взгляда</small></label>
+                    </div>
+                </div></div>
+
+                <button class="pick-submit" type="submit">НАЙТИ МОИ МАШИНЫ <span>↗</span></button>
+            </form>
+
+            <section class="pick-results" id="pickResults" aria-live="polite" hidden>
+                <div class="results-heading"><span class="section-kicker">03 / ТВОЯ ПОДБОРКА</span><h2>Вот с чего можно начать.</h2><p id="resultIntro">Мы подобрали варианты под твои ответы.</p></div>
+                <div class="results-list" id="resultsList"></div>
+                <p class="pick-warning">Изображения используются как иллюстрации классов автомобилей, а цены - ориентировочные учебные значения. Реальная стоимость зависит от года, состояния, пробега и региона. Перед покупкой проверь автомобиль и документы.</p>
+                <button class="pick-again" id="pickAgain" type="button">ПРОЙТИ ЕЩЁ РАЗ ↻</button>
+            </section>
+        </section>
+
+        <section class="pick-tip"><div class="tip-index">GOOD<br>TO KNOW</div><div class="tip-copy"><span>МАЛЕНЬКИЙ СОВЕТ ПЕРЕД ПОКУПКОЙ</span><h2>Покупай не мечту на один день, а спокойствие на каждый день.</h2><p>Не трать весь бюджет на сам автомобиль. Оставь запас на страховку, диагностику, обслуживание и непредвиденные расходы.</p></div><div class="tip-arrow">↗</div></section>
+    </main>
+
+    <footer class="footer"><a class="logo" href="index.html">АвтоГид</a><p>АвтоГид - твой надёжный помощник в мире автомобилей.<br>© 2026 АвтоГид. Информационный проект для начинающих водителей.</p></footer>
+</body>
+</html>
