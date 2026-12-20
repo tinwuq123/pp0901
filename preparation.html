@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подготовка к вождению - АвтоГид</title>
+    <meta name="description" content="Тренируйся отвечать на вопросы по ПДД и готовься к первым поездкам вместе с АвтоГидом.">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="prep-page">
+    <header class="header">
+        <a class="logo" href="index.html">АвтоГид</a>
+        <nav class="navigation">
+            <a href="index.html">главная</a>
+            <a href="about.html">о нас</a>
+            <a href="selection.html">подбор</a>
+            <a class="active" href="preparation.html">подготовка</a>
+            <a class="login" href="index.html#login">войти</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="prep-hero">
+            <div class="prep-hero-noise"></div>
+            <div class="prep-hero-copy">
+                <span class="prep-kicker">АВТОГИД / ТРЕНИРОВОЧНЫЙ ПОЛИГОН</span>
+                <h1>Сначала<br><em>правила.</em><br>Потом дорога.</h1>
+                <p>Проверь себя на коротких ситуациях из ПДД, разбери ошибки и собери уверенность перед настоящей поездкой.</p>
+                <a class="prep-hero-link" href="#quiz">НАЧАТЬ ТРЕНИРОВКУ <span>↘</span></a>
+            </div>
+            <div class="prep-dashboard">
+                <img src="cat.png" alt="Кот за рулём">
+            </div>
+            <div class="prep-hero-foot"><span>LEARN THE ROAD</span><span>LESS PANIC. MORE CONTROL.</span></div>
+        </section>
+
+        <section class="prep-quiz-section" id="quiz">
+            <div class="prep-section-heading">
+                <div><span class="prep-kicker">01 / МИНИ-ЭКЗАМЕН</span><h2>Проверим, как ты<br>читаешь дорогу.</h2></div>
+                <p>Пять ситуаций. Выбирай ответ, а мы сразу объясним, почему он верный. Это тренировочный материал, а не официальный экзаменационный билет.</p>
+            </div>
+
+            <div class="quiz-layout">
+                <aside class="quiz-side">
+                    <div class="quiz-side-number">01—05</div>
+                    <div class="quiz-side-track"><i id="quizProgress"></i></div>
+                    <span>ТВОЙ ПРОГРЕСС</span>
+                    <div class="quiz-score"><strong id="scoreNumber">0</strong><small>ПРАВИЛЬНЫХ</small></div>
+                    <p>Не торопись. Важно не угадать, а понять логику ситуации.</p>
+                </aside>
+
+                <div class="quiz-main">
+                    <div class="quiz-topline"><span id="questionCounter">ВОПРОС 01 / 05</span><span>ROAD TEST</span></div>
+                    <div class="quiz-question" id="quizQuestion">
+                        <span class="quiz-topic">ПЕРЕКРЁСТОК</span>
+                        <h3>На перекрёстке равнозначных дорог нет знаков приоритета. Кому нужно уступить?</h3>
+                    </div>
+                    <div class="quiz-answers" id="quizAnswers">
+                        <button type="button" class="quiz-answer">Транспорту, приближающемуся справа</button>
+                        <button type="button" class="quiz-answer">Транспорту, который едет быстрее</button>
+                        <button type="button" class="quiz-answer">Никому, кто первым подъехал - тот и едет</button>
+                    </div>
+                    <div class="quiz-feedback" id="quizFeedback" aria-live="polite" hidden></div>
+                    <div class="quiz-controls">
+                        <span id="quizHint">Выбери один вариант ответа</span>
+                        <button type="button" id="nextQuestion" disabled>ДАЛЬШЕ <span>→</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="prep-signs-section">
+            <div class="signs-heading">
+                <span class="prep-kicker">02 / БЫСТРОЕ ПОВТОРЕНИЕ</span>
+                <h2>Знаки, которые<br>лучше знать с первого взгляда.</h2>
+                <p>Нажми на карточку, чтобы перевернуть её и посмотреть короткую подсказку.</p>
+            </div>
+
+
+<div class="signs-grid">
+
+    <button class="sign-card" type="button">
+        <span class="sign-card-inner">
+            <span class="sign-front">
+                <span class="sign-art">
+                    <img src="znak1.jpg" alt="Знак Стоп">
+                </span>
+                <span class="sign-name">Движение без остановки запрещено</span>
+                <span class="sign-more">НАЖМИ, ЧТОБЫ УЗНАТЬ ↻</span>
+            </span>
+            <span class="sign-back">
+                <span class="sign-back-number">01</span>
+                <span class="sign-back-title">Знак «Стоп»</span>
+                <span class="sign-back-text">Нужно остановиться перед стоп-линией, а если её нет - перед краем пересекаемой проезжей части.</span>
+                <span class="sign-back-hint">НАЖМИ, ЧТОБЫ ВЕРНУТЬСЯ ↻</span>
+            </span>
+        </span>
+    </button>
+
+    <button class="sign-card" type="button">
+        <span class="sign-card-inner">
+            <span class="sign-front">
+                <span class="sign-art">
+                    <img src="znak2.webp" alt="Уступите дорогу">
+                </span>
+                <span class="sign-name">Уступите дорогу</span>
+                <span class="sign-more">НАЖМИ, ЧТОБЫ УЗНАТЬ ↻</span>
+            </span>
+            <span class="sign-back">
+                <span class="sign-back-number">02</span>
+                <span class="sign-back-title">Уступи дорогу</span>
+                <span class="sign-back-text">Не начинай движение и не продолжай его, если из-за этого другие участники с преимуществом будут вынуждены изменить скорость или направление.</span>
+                <span class="sign-back-hint">НАЖМИ, ЧТОБЫ ВЕРНУТЬСЯ ↻</span>
+            </span>
+        </span>
+    </button>
+
+    <button class="sign-card" type="button">
+        <span class="sign-card-inner">
+            <span class="sign-front">
+                <span class="sign-art">
+                    <img src="znak3.jpg" alt="Ограничение скорости 40">
+                </span>
+                <span class="sign-name">Ограничение максимальной скорости</span>
+                <span class="sign-more">НАЖМИ, ЧТОБЫ УЗНАТЬ ↻</span>
+            </span>
+            <span class="sign-back">
+                <span class="sign-back-number">03</span>
+                <span class="sign-back-title">Ограничение скорости</span>
+                <span class="sign-back-text">Двигаться быстрее указанного на знаке значения нельзя. Учитывай также дорожные условия и общие ограничения.</span>
+                <span class="sign-back-hint">НАЖМИ, ЧТОБЫ ВЕРНУТЬСЯ ↻</span>
+            </span>
+        </span>
+    </button>
+
+    <button class="sign-card" type="button">
+        <span class="sign-card-inner">
+            <span class="sign-front">
+                <span class="sign-art">
+                    <img src="znak4.webp" alt="Пешеходный переход">
+                </span>
+                <span class="sign-name">Пешеходный переход</span>
+                <span class="sign-more">НАЖМИ, ЧТОБЫ УЗНАТЬ ↻</span>
+            </span>
+            <span class="sign-back">
+                <span class="sign-back-number">04</span>
+                <span class="sign-back-title">Пешеходный переход</span>
+                <span class="sign-back-text">При приближении к переходу снижай скорость и будь готов уступить дорогу пешеходам.</span>
+                <span class="sign-back-hint">НАЖМИ, ЧТОБЫ ВЕРНУТЬСЯ ↻</span>
+            </span>
+        </span>
+    </button>
+
+</div>
+
+
+        </section>
+
+        <section class="prep-checklist">
+            <div class="checklist-stamp">
+    <img src="cat1.png" alt="Кот перед поездкой">
+</div>
+            <div class="checklist-copy">
+                <span class="prep-kicker">03 / ПЕРЕД ПЕРВОЙ ПОЕЗДКОЙ</span>
+                <h2>Маленький чек-лист<br>большого спокойствия.</h2>
+                <p>Отметь пункты перед тем, как отправиться в путь. Список запоминается лучше, когда проходишь его сам.</p>
+            </div>
+            <div class="checklist-items">
+                <label><input type="checkbox"><span>Настроил(а) сиденье и зеркала</span><b>01</b></label>
+                <label><input type="checkbox"><span>Пристегнулся(ась) и проверил(а) пассажиров</span><b>02</b></label>
+                <label><input type="checkbox"><span>Убрал(а) телефон и отвлекающие предметы</span><b>03</b></label>
+                <label><input type="checkbox"><span>Проверил(а), что вокруг безопасно начать движение</span><b>04</b></label>
+            </div>
+        </section>
+
+        <section class="prep-finish">
+            <span>ТВОЯ ЦЕЛЬ - НЕ ПРОСТО СДАТЬ ТЕСТ</span>
+            <h2>Понимать дорогу.<br><em>Чувствовать себя увереннее.</em></h2>
+            <a href="selection.html">А ТЕПЕРЬ ВЫБЕРЕМ МАШИНУ ↗</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a class="logo" href="index.html">АвтоГид</a>
+        <p>АвтоГид - твой помощник в мире автомобилей.<br>© 2026 АвтоГид. Информационный проект для начинающих водителей.</p>
+    </footer>
+</body>
+</html>
