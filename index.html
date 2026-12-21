@@ -7,6 +7,7 @@
     <meta name="description" content="АвтоГид - гид для начинающих водителей: подбор первой машины, легендарные автомобили СССР, подготовка к экзамену и советы по вождению.">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <script src="site-auth.js" defer></script>
 </head>
 <body>
     <header class="header">
@@ -17,7 +18,7 @@
             <a href="about.html">о нас</a>
             <a href="selection.html">подбор</a>
             <a href="preparation.html">подготовка</a>
-            <a class="login" href="#login">войти</a>
+            <a class="login" href="login.html">войти</a>
         </nav>
     </header>
 
@@ -49,7 +50,9 @@
             <h1>легендарные машины СССР</h1>
 
             <div class="carousel">
-                <button class="arrow previous" type="button" aria-label="Предыдущая машина">‹</button>
+                <button class="arrow previous" type="button" aria-label="Предыдущая машина">
+                    <img src="cat5.png" alt="">
+                </button>
 
                 <article class="car-card">
                     <div class="car-photo">
@@ -99,7 +102,9 @@
                     <a href="#car-info">подробнее...</a>
                 </article>
 
-                <button class="arrow next" type="button" aria-label="Следующая машина">›</button>
+                <button class="arrow next" type="button" aria-label="Следующая машина">
+                    <img src="cat4.png" alt="">
+                </button>
             </div>
         </section>
 

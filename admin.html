@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - АвтоГид</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="admin.js" defer></script>
+    <script src="site-auth.js" defer></script>
+</head>
+<body class="account-page">
+    <header class="header">
+        <a class="logo" href="index.html">АвтоГид</a>
+        <nav class="navigation">
+            <a href="index.html">главная</a>
+            <a href="about.html">о нас</a>
+            <a href="selection.html">подбор</a>
+            <a href="preparation.html">подготовка</a>
+            <a class="login" href="login.html">войти</a>
+        </nav>
+    </header>
+    <main class="admin-main">
+        <span class="account-kicker">АВТОГИД / УПРАВЛЕНИЕ САЙТОМ</span>
+        <h1>Админ-панель</h1>
+        <p>Добавление, редактирование и удаление автомобилей в базе данных.</p>
+        <section class="admin-box">
+            <h2 id="adminFormTitle">Добавить автомобиль</h2>
+            <form id="carForm" class="admin-form">
+                <input type="hidden" name="id">
+                <label>Название<input name="name" required maxlength="120"></label>
+                <label>Цена<input name="price" required maxlength="100" placeholder="Например, 500–800 тыс. ₽"></label>
+                <label>Категория
+                    <select name="category_id" required>
+                        <option value="1">Седан</option>
+                        <option value="2">Хэтчбек</option>
+                        <option value="3">Внедорожник</option>
+                    </select>
+                </label>
+                <label>Изображение (имя файла)<input name="image" placeholder="car1.jpg"></label>
+                <label class="admin-wide">Описание<textarea name="description" rows="3" required></textarea></label>
+                <div class="admin-actions">
+                    <button class="account-submit" type="submit">СОХРАНИТЬ <span>↗</span></button>
+                    <button class="admin-cancel" id="cancelEdit" type="button" hidden>ОТМЕНИТЬ</button>
+                </div>
+            </form>
+            <p id="adminMessage" class="account-message" aria-live="polite"></p>
+        </section>
+        <section class="admin-box">
+            <h2>Автомобили в базе</h2>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead><tr><th>Название</th><th>Цена</th><th>Категория</th><th>Действия</th></tr></thead>
+                    <tbody id="carsTable"><tr><td colspan="4">Загрузка...</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><a class="logo" href="index.html">АвтоГид</a><p>Панель администратора проекта АвтоГид.</p></footer>
+</body>
+</html>

@@ -216,11 +216,38 @@ body {
     z-index: 2;
     padding: 0;
     border: 0;
-    color: #23952d;
     background: transparent;
-    font-size: 36px;
     cursor: pointer;
     transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .22s ease, opacity .22s ease;
+}
+
+.arrow img {
+    display: block;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    pointer-events: none;
+    transition: transform .22s ease;
+}
+
+.arrow:hover img {
+    transform: scale(1.12);
+}
+
+.arrow:active img {
+    transform: scale(.94);
+}
+
+.previous {
+    left: 0;
+}
+
+.next {
+    right: 0;
 }
 
 .previous {
@@ -359,11 +386,12 @@ body {
     }
 
     .navigation {
-        gap: 12px;
+        gap: clamp(6px, 1.6vw, 12px);
     }
 
     .navigation a {
-        font-size: 11px;
+        font-size: clamp(10px, 2.5vw, 11px);
+        white-space: nowrap;
     }
 
     .carousel {
@@ -399,9 +427,10 @@ body {
         font-size: 9px;
     }
 
-    .arrow {
-        font-size: 28px;
-    }
+    .arrow img {
+    width: 38px;
+    height: 38px;
+}
 
     .video-section {
     min-height: 350px;
@@ -424,16 +453,30 @@ body {
 }
 
 @media (max-width: 480px) {
+    .header {
+        padding: 0 clamp(10px, 3vw, 18px);
+    }
+
+    .logo {
+        flex: none;
+        margin-right: 10px;
+        font-size: clamp(15px, 4.4vw, 20px);
+    }
+
+    .logo::before {
+        transform: scale(.72);
+        transform-origin: left center;
+    }
+
     .navigation {
-        gap: 10px;
+        gap: clamp(5px, 1.6vw, 10px);
     }
 
     .navigation a {
-        font-size: 10px;
+        font-size: clamp(9px, 2.4vw, 10px);
     }
 
-    .navigation a:nth-child(2),
-    .navigation a:nth-child(4) {
+    .navigation a:nth-child(2) {
         display: none;
     }
 
@@ -576,9 +619,10 @@ body {
         font-size: 18px;
     }
 
-    .arrow {
-        font-size: 49px;
-    }
+    .arrow img {
+    width: 68px;
+    height: 68px;
+}
 
     .video-section {
     min-height: 600px;
@@ -959,31 +1003,12 @@ body {
     background: #279b2c;
 }
 
-.about-decoration {
+.about-cat {
     width: 280px;
     height: 280px;
-    border: 12px solid #ed1745;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
+    object-fit: contain;
+    display: block;
     margin-right: 5%;
-    transform: rotate(-15deg);
-    box-shadow: 12px 12px 0 #bdbdbd;
-}
-
-.steering-wheel {
-    width: 115px;
-    height: 115px;
-    border-radius: 50%;
-    background: #ed1745;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 35px;
-    transform: rotate(15deg);
 }
 
 .decoration-line {
@@ -2730,4 +2755,985 @@ body.modal-open { overflow: hidden; }
 .prep-finish {
     padding: 65px 30px;
 }
+}
+
+.account-page {
+    background: #f4f3f0;
+}
+
+.account-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: 40px 60px;
+    align-items: start;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 55px 3.5% 90px;
+}
+
+.account-intro {
+    position: relative;
+    padding-top: 25px;
+}
+
+.account-kicker {
+    display: inline-block;
+    color: #ed1745;
+    font: 700 11px/1.4 Arial, sans-serif;
+    letter-spacing: 3px;
+}
+
+.account-intro h1 {
+    margin: 22px 0 18px;
+    font-size: clamp(42px, 5vw, 70px);
+    line-height: 1.02;
+    letter-spacing: -2px;
+}
+
+.account-intro h1 em {
+    color: #ed1745;
+    font-style: normal;
+}
+
+.account-intro p {
+    max-width: 500px;
+    margin: 0;
+    color: #555;
+    font: 17px/1.7 Arial, sans-serif;
+}
+
+.account-intro img {
+    display: block;
+    width: 100%;
+    max-width: 470px;
+    height: auto;
+    margin-top: 34px;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .12));
+}
+
+.account-card {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #e6e2de;
+    border-radius: 24px 24px 6px 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .07);
+}
+
+.account-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 6px;
+    margin-bottom: 26px;
+    background: #f4f3f0;
+    border-radius: 12px;
+}
+
+.account-tab {
+    padding: 14px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #777;
+    font: 700 11px/1 'Days One', sans-serif;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.account-tab:hover {
+    color: #111;
+}
+
+.account-tab.active {
+    background: #111;
+    color: #fff;
+    box-shadow: 2px 2px 0 #ed1745;
+}
+
+.account-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.account-form[hidden] {
+    display: none;
+}
+
+.account-number {
+    color: #ed1745;
+    font: 700 10px/1.4 Arial, sans-serif;
+    letter-spacing: 2.5px;
+}
+
+.account-form h2 {
+    margin: 0 0 3px;
+    font-size: 28px;
+    line-height: 1.12;
+    letter-spacing: -.5px;
+}
+
+.account-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #444;
+    font: 700 10px/1.4 Arial, sans-serif;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.account-form input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e0dcd8;
+    border-radius: 10px;
+    background: #faf9f7;
+    color: #111;
+    font: 15px/1.4 Arial, sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+    outline: none;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+}
+
+.account-form input::placeholder {
+    color: #a8a29c;
+}
+
+.account-form input:focus {
+    border-color: #ed1745;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(237, 23, 69, .1);
+}
+
+.account-submit {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    margin-top: 5px;
+    padding: 17px 20px;
+    border: 0;
+    border-radius: 6px;
+    background: #111;
+    color: #fff;
+    font: 700 11px/1 'Days One', sans-serif;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.account-submit:hover {
+    background: #ed1745;
+}
+
+.account-submit:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+.account-submit span {
+    font: 400 19px/1 Arial, sans-serif;
+}
+
+.account-message {
+    min-height: 18px;
+    margin: 0;
+    color: #ed1745;
+    font: 13px/1.5 Arial, sans-serif;
+}
+
+.account-back {
+    display: inline-block;
+    margin-top: 4px;
+    color: #777;
+    font: 13px/1.5 Arial, sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.account-back:hover {
+    color: #ed1745;
+}
+
+.accident-note {
+    position: relative;
+    overflow: hidden;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr);
+    gap: 34px 55px;
+    padding: 48px 5%;
+    background: #151515;
+    color: #fff;
+    border-radius: 28px 28px 6px 28px;
+}
+
+.accident-note::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    right: -190px;
+    top: -230px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 40px rgba(255, 255, 255, .025);
+    pointer-events: none;
+}
+
+.accident-note > * {
+    position: relative;
+    z-index: 1;
+}
+
+.accident-heading span {
+    color: #ed1745;
+    font: 700 11px/1.4 Arial, sans-serif;
+    letter-spacing: 3px;
+}
+
+.accident-heading h2 {
+    margin: 18px 0 14px;
+    font-size: clamp(28px, 2.8vw, 38px);
+    line-height: 1.08;
+    letter-spacing: -.5px;
+}
+
+.accident-heading h2 em {
+    color: #ed1745;
+    font-style: normal;
+}
+
+.accident-heading p {
+    margin: 0;
+    color: #bdbdbd;
+    font: 14px/1.65 Arial, sans-serif;
+}
+
+.accident-steps {
+    counter-reset: accident;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.accident-steps li {
+    position: relative;
+    padding: 14px 0 14px 44px;
+    border-top: 1px solid rgba(255, 255, 255, .13);
+    counter-increment: accident;
+}
+
+.accident-steps li::before {
+    content: "0" counter(accident);
+    position: absolute;
+    left: 0;
+    top: 15px;
+    color: #ed1745;
+    font: 18px/1 'Days One', sans-serif;
+}
+
+.accident-steps b {
+    display: block;
+    margin-bottom: 5px;
+    color: #fff;
+    font: 13px/1.4 'Days One', sans-serif;
+}
+
+.accident-steps span {
+    display: block;
+    color: #b5b5b5;
+    font: 13px/1.6 Arial, sans-serif;
+}
+
+.accident-warning {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, .13);
+    color: rgba(255, 255, 255, .5);
+    font: 12px/1.6 Arial, sans-serif;
+}
+
+.admin-main {
+    display: flex;
+    flex-direction: column;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 55px 3.5% 90px;
+}
+
+.admin-main > h1 {
+    margin: 14px 0 12px;
+    font-size: clamp(38px, 4.4vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+}
+
+.admin-main > p {
+    max-width: 650px;
+    margin: 0;
+    color: #555;
+    font: 16px/1.7 Arial, sans-serif;
+}
+
+.admin-box {
+    margin-top: 28px;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #e6e2de;
+    border-radius: 20px 20px 6px 20px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .05);
+}
+
+.admin-box h2 {
+    margin: 0 0 22px;
+    font-size: 24px;
+    line-height: 1.15;
+}
+
+.admin-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 18px;
+}
+
+.admin-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #444;
+    font: 700 10px/1.4 Arial, sans-serif;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e0dcd8;
+    border-radius: 10px;
+    background: #faf9f7;
+    color: #111;
+    font: 14px/1.5 Arial, sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+    outline: none;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+}
+
+.admin-form textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus {
+    border-color: #ed1745;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(237, 23, 69, .1);
+}
+
+.admin-wide {
+    grid-column: 1 / -1;
+}
+
+.admin-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.admin-actions .account-submit {
+    width: auto;
+    min-width: 210px;
+    margin: 0;
+}
+
+.admin-cancel {
+    padding: 17px 22px;
+    border: 1px solid #111;
+    border-radius: 6px;
+    background: #fff;
+    color: #111;
+    font: 700 11px/1 'Days One', sans-serif;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.admin-cancel:hover {
+    background: #111;
+    color: #fff;
+}
+
+.admin-cancel[hidden] {
+    display: none;
+}
+
+.admin-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e8e4e0;
+    border-radius: 14px;
+}
+
+.admin-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e8e4e0;
+    background: #f4f3f0;
+    color: #777;
+    font: 700 10px/1.4 Arial, sans-serif;
+    letter-spacing: 1.5px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.admin-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eee;
+    color: #222;
+    font: 13px/1.55 Arial, sans-serif;
+    vertical-align: top;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-table td:last-child {
+    white-space: nowrap;
+}
+
+.admin-edit,
+.admin-delete {
+    padding: 9px 13px;
+    border-radius: 7px;
+    font: 700 10px/1 Arial, sans-serif;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.admin-edit {
+    margin-right: 8px;
+    border: 1px solid #111;
+    background: #fff;
+    color: #111;
+}
+
+.admin-edit:hover {
+    background: #111;
+    color: #fff;
+}
+
+.admin-delete {
+    border: 1px solid #ed1745;
+    background: #fff;
+    color: #ed1745;
+}
+
+.admin-delete:hover {
+    background: #ed1745;
+    color: #fff;
+}
+
+.admin-main .account-message {
+    margin-top: 14px;
+}
+
+@media (max-width: 980px) {
+    .account-main {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding-top: 35px;
+    }
+
+    .account-intro {
+        padding-top: 0;
+    }
+
+    .account-intro img {
+        max-width: 400px;
+        margin-top: 24px;
+    }
+
+    .account-card {
+        max-width: 560px;
+    }
+
+    .accident-note {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+
+    .accident-warning {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 700px) {
+    .account-main {
+        padding: 25px 18px 60px;
+    }
+
+    .account-card {
+        padding: 22px 18px;
+    }
+
+    .account-intro h1 {
+        font-size: 38px;
+        letter-spacing: -1px;
+    }
+
+    .account-intro p {
+        font-size: 15px;
+    }
+
+    .accident-note {
+        padding: 32px 20px;
+        border-radius: 22px 22px 6px 22px;
+    }
+
+    .admin-main {
+        padding: 30px 18px 60px;
+    }
+
+    .admin-box {
+        padding: 22px 18px;
+    }
+
+    .admin-form {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-actions .account-submit {
+        width: 100%;
+    }
+}
+
+.navigation .user-name {
+    display: inline-block;
+    max-width: clamp(70px, 18vw, 160px);
+    padding: clamp(4px, .8vw, 7px) clamp(8px, 1.4vw, 14px);
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+.navigation .user-name:hover {
+    background: #ed1745;
+    color: #fff;
+}
+
+.navigation .nav-logout {
+    color: #8b8b8b;
+    font-size: clamp(10px, 1.1vw, 13px);
+}
+
+.navigation .nav-logout:hover {
+    color: #ed1745;
+}
+
+.pick-save-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin: 0 0 18px;
+}
+
+.pick-save {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px clamp(16px, 2.4vw, 22px);
+    border: 0;
+    border-radius: 6px;
+    background: #111;
+    color: #fff;
+    font: 700 clamp(10px, 1.6vw, 11px)/1 'Days One', sans-serif;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.pick-save span {
+    font: 400 18px/1 Arial, sans-serif;
+}
+
+.pick-save:hover {
+    background: #ed1745;
+}
+
+.pick-save[hidden] {
+    display: none;
+}
+
+.pick-save:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+.pick-save-note {
+    margin: 0;
+    color: #666;
+    font: 13px/1.5 Arial, sans-serif;
+}
+
+.pick-save-note.is-ok {
+    color: #1f7a43;
+}
+
+.quiz-answers .quiz-save {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+.quiz-answers .pick-save-note {
+    grid-column: 1 / -1;
+}
+
+.cabinet-main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: clamp(28px, 4vw, 55px) 3.5% clamp(50px, 6vw, 90px);
+}
+
+.cabinet-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 40px;
+    margin-bottom: 34px;
+}
+
+.cabinet-head > div:first-child {
+    max-width: 620px;
+}
+
+.cabinet-head h1 {
+    margin: 16px 0 14px;
+    font-size: clamp(34px, 5vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -2px;
+}
+
+.cabinet-head p {
+    margin: 0;
+    color: #555;
+    font: clamp(14px, 1.4vw, 17px)/1.7 Arial, sans-serif;
+}
+
+.cabinet-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cabinet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: clamp(12px, 1.6vw, 15px) clamp(14px, 2vw, 20px);
+    border: 1px solid #111;
+    border-radius: 8px;
+    background: #fff;
+    color: #111;
+    text-decoration: none;
+    font: 700 clamp(10px, 1.6vw, 11px)/1 'Days One', sans-serif;
+    letter-spacing: 1px;
+    transition: background .2s, color .2s;
+}
+
+.cabinet-link span {
+    font: 400 16px/1 Arial, sans-serif;
+}
+
+.cabinet-link:hover {
+    background: #111;
+    color: #fff;
+}
+
+.cabinet-link.cabinet-admin {
+    border-color: #ed1745;
+    color: #ed1745;
+}
+
+.cabinet-link.cabinet-admin:hover {
+    background: #ed1745;
+    color: #fff;
+}
+
+.cabinet-logout {
+    padding: clamp(12px, 1.6vw, 15px) clamp(14px, 2vw, 20px);
+    border: 0;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    font: 700 clamp(10px, 1.6vw, 11px)/1 'Days One', sans-serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.cabinet-logout:hover {
+    background: #ed1745;
+}
+
+.cabinet-denied {
+    flex: 1 0 100%;
+    margin: 0;
+    padding: 14px 18px;
+    border-left: 4px solid #ed1745;
+    border-radius: 8px;
+    background: #fff0f3;
+    color: #a30f2c;
+    font: 14px/1.5 Arial, sans-serif;
+}
+
+.cabinet-denied[hidden] {
+    display: none;
+}
+
+.cabinet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 24px);
+}
+
+.cabinet-card {
+    padding: clamp(20px, 3vw, 30px);
+    background: #fff;
+    border: 1px solid #e6e2de;
+    border-radius: 24px 24px 6px 24px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .05);
+}
+
+.cabinet-card-wide {
+    grid-column: 1 / -1;
+}
+
+.cabinet-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 6px;
+}
+
+.cabinet-card-head h2 {
+    margin: 0;
+    font-size: clamp(20px, 2.4vw, 26px);
+    line-height: 1.1;
+}
+
+.cabinet-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 50px;
+    background: #fbe7ee;
+    color: #ed1745;
+    font: 700 13px/1 'Days One', sans-serif;
+}
+
+.cabinet-note {
+    margin: 0 0 20px;
+    color: #666;
+    font: 14px/1.6 Arial, sans-serif;
+}
+
+.cabinet-form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 16px;
+    margin-bottom: 24px;
+}
+
+.cabinet-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #444;
+    font: 700 10px/1.4 Arial, sans-serif;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.cabinet-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e0dcd8;
+    border-radius: 10px;
+    background: #faf9f7;
+    color: #111;
+    font: 14px/1.4 Arial, sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+    outline: none;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+}
+
+.cabinet-form input:focus {
+    border-color: #ed1745;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(237, 23, 69, .1);
+}
+
+.cabinet-wide {
+    grid-column: 1 / -1;
+}
+
+.cabinet-form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.cabinet-form-actions .account-submit {
+    width: auto;
+    min-width: 220px;
+    margin: 0;
+}
+
+.cabinet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cabinet-empty {
+    margin: 0;
+    padding: 18px;
+    border: 1px dashed #ddd8d3;
+    border-radius: 12px;
+    color: #888;
+    font: 14px/1.6 Arial, sans-serif;
+}
+
+.cabinet-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
+    border: 1px solid #ece8e4;
+    border-radius: 14px;
+    background: #faf9f7;
+}
+
+.cabinet-item-column {
+    flex-direction: column;
+}
+
+.cabinet-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.cabinet-item-body strong {
+    color: #111;
+    font: 400 16px/1.3 'Days One', sans-serif;
+}
+
+.cabinet-item-meta {
+    color: #ed1745;
+    font: 700 10px/1.5 Arial, sans-serif;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.cabinet-item-note {
+    margin: 4px 0 0;
+    color: #555;
+    font: 14px/1.55 Arial, sans-serif;
+}
+
+.cabinet-item-actions {
+    display: flex;
+    flex: none;
+    gap: 8px;
+}
+
+.cabinet-pick-list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    color: #333;
+    font: 14px/1.6 Arial, sans-serif;
+}
+
+.cabinet-pick-list li {
+    margin-bottom: 3px;
+}
+
+@media (max-width: 980px) {
+    .cabinet-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cabinet-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .cabinet-main {
+        padding: 30px 18px 60px;
+    }
+
+    .cabinet-head {
+        margin-bottom: 24px;
+    }
+
+    .cabinet-form {
+        grid-template-columns: 1fr;
+    }
+
+    .cabinet-form-actions .account-submit {
+        width: 100%;
+    }
+
+    .cabinet-logout {
+        width: 100%;
+    }
+
+    .cabinet-item {
+        flex-direction: column;
+    }
+
+    .cabinet-item-actions {
+        width: 100%;
+    }
 }

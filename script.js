@@ -83,6 +83,27 @@ const cars = [
 ];
 
 const picker = document.querySelector('#carPicker');
+const savePickButton = document.querySelector('#savePick');
+const savePickNote = document.querySelector('#savePickNote');
+let lastPick = null;
+
+async function readApiResponse(response, fallback) {
+    let data = {};
+    try {
+        data = await response.json();
+    } catch (error) {
+        data = {};
+    }
+
+    if (!response.ok) {
+        if (response.status === 404) {
+            throw new Error('Сервер не знает этот адрес. Перезапусти Node.js (npm start) и обнови страницу.');
+        }
+        throw new Error(data.message || fallback);
+    }
+
+    return data;
+}
 
 function updateAnswerProgress() {
     const form = document.querySelector('#carPicker');
@@ -212,8 +233,64 @@ if (picker) {
         watchMotion(document.querySelector('.results-heading'), 0);
         list.querySelectorAll('.result-card').forEach((card, index) => watchMotion(card, index * 110));
 
+        const budgetInput = picker.querySelector('input[name="budget"]:checked');
+        const budgetText = budgetInput
+            ? (budgetInput.closest('label').querySelector('b')?.textContent.trim() || '')
+            : '';
+
+        lastPick = {
+            title: budgetText ? `Подбор: ${budgetText}` : 'Мой подбор',
+            budget: budgetText || '—',
+            result: selected.map((car, index) => ({
+                position: index + 1,
+                name: car.name,
+                price: car.price,
+                match: Math.min(98, 76 + car.score * 2)
+            }))
+        };
+
+        if (savePickButton) {
+            savePickButton.hidden = false;
+            savePickButton.disabled = false;
+        }
+        if (savePickNote) {
+            savePickNote.textContent = '';
+            savePickNote.classList.remove('is-ok');
+        }
+
         document.querySelector('#pickResults').scrollIntoView({ behavior: 'smooth' });
     });
+
+    if (savePickButton) {
+        savePickButton.addEventListener('click', async () => {
+            if (!lastPick) return;
+
+            savePickButton.disabled = true;
+            if (savePickNote) savePickNote.textContent = 'Сохраняем подбор…';
+
+            try {
+                const response = await fetch('/api/account/picks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(lastPick)
+                });
+                const result = await readApiResponse(response, 'Не удалось сохранить подбор.');
+
+                if (savePickNote) {
+                    savePickNote.textContent = result.message || 'Подбор сохранён в личном кабинете.';
+                    savePickNote.classList.add('is-ok');
+                }
+                savePickButton.innerHTML = 'ПОДБОР СОХРАНЁН ✓';
+            } catch (error) {
+                if (savePickNote) {
+                    savePickNote.classList.remove('is-ok');
+                    savePickNote.textContent = error.message;
+                }
+                savePickButton.disabled = false;
+            }
+        });
+    }
 
     picker.addEventListener('change', updateAnswerProgress);
     updateAnswerProgress();
@@ -224,6 +301,16 @@ if (picker) {
         again.addEventListener('click', () => {
             picker.reset();
             updateAnswerProgress();
+            lastPick = null;
+            if (savePickButton) {
+                savePickButton.hidden = true;
+                savePickButton.disabled = false;
+                savePickButton.innerHTML = 'СОХРАНИТЬ ПОДБОР В КАБИНЕТ <span>↗</span>';
+            }
+            if (savePickNote) {
+                savePickNote.textContent = '';
+                savePickNote.classList.remove('is-ok');
+            }
             document.querySelector('#pickResults').hidden = true;
             document.querySelector('#picker').scrollIntoView({ behavior: 'smooth' });
         });
@@ -587,6 +674,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
         hint.textContent = 'Тренировка окончена';
         progress.style.width = '100%';
+
+        const saveQuiz = document.createElement('button');
+        saveQuiz.type = 'button';
+        saveQuiz.className = 'pick-save quiz-save';
+        saveQuiz.innerHTML = 'СОХРАНИТЬ РЕЗУЛЬТАТ В КАБИНЕТ <span>↗</span>';
+
+        const saveQuizNote = document.createElement('p');
+        saveQuizNote.className = 'pick-save-note';
+        saveQuizNote.setAttribute('aria-live', 'polite');
+
+        saveQuiz.addEventListener('click', async () => {
+            saveQuiz.disabled = true;
+            saveQuizNote.classList.remove('is-ok');
+            saveQuizNote.textContent = 'Сохраняем результат…';
+
+            try {
+                const response = await fetch('/api/account/quiz', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ score, total: questions.length })
+                });
+                const result = await readApiResponse(response, 'Не удалось сохранить результат.');
+
+                saveQuizNote.textContent = result.message || 'Результат тренировки сохранён.';
+                saveQuizNote.classList.add('is-ok');
+                saveQuiz.innerHTML = 'РЕЗУЛЬТАТ СОХРАНЁН ✓';
+            } catch (error) {
+                saveQuizNote.textContent = error.message;
+                saveQuiz.disabled = false;
+            }
+        });
+
+        quizAnswers.append(saveQuiz, saveQuizNote);
     }
 
     showQuestion();

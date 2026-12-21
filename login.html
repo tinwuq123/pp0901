@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Вход и регистрация в АвтоГиде.">
+    <title>Вход в аккаунт - АвтоГид</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="login.js" defer></script>
+</head>
+<body class="account-page">
+    <header class="header">
+        <a class="logo" href="index.html">АвтоГид</a>
+        <nav class="navigation">
+            <a href="index.html">главная</a>
+            <a href="about.html">о нас</a>
+            <a href="selection.html">подбор</a>
+            <a href="preparation.html">подготовка</a>
+        </nav>
+    </header>
+
+    <main class="account-main">
+        <section class="account-intro">
+            <span class="account-kicker">АВТОГИД / ЛИЧНЫЙ КАБИНЕТ</span>
+            <h1>Твой маршрут<br><em>начинается здесь.</em></h1>
+            <p>Войди в аккаунт, чтобы пользоваться подбором первой машины и тренировкой по ПДД.</p>
+            <img src="cat.png" alt="Кот АвтоГида за рулём">
+        </section>
+
+        <section class="account-card">
+            <div class="account-tabs">
+                <button class="account-tab active" type="button" data-tab="login">ВОЙТИ</button>
+                <button class="account-tab" type="button" data-tab="register">РЕГИСТРАЦИЯ</button>
+            </div>
+
+            <form id="loginForm" class="account-form">
+                <span class="account-number">01 / С ВОЗВРАЩЕНИЕМ</span>
+                <h2>Снова за рулём?</h2>
+                <label>Email<input type="email" name="email" placeholder="name@example.com" autocomplete="email" required></label>
+                <label>Пароль<input type="password" name="password" placeholder="Твой пароль" autocomplete="current-password" minlength="8" required></label>
+                <button class="account-submit" type="submit">ВОЙТИ В АККАУНТ <span>↗</span></button>
+                <p class="account-message" aria-live="polite"></p>
+            </form>
+
+            <form id="registerForm" class="account-form" hidden>
+                <span class="account-number">02 / НОВЫЙ ВОДИТЕЛЬ</span>
+                <h2>Создадим аккаунт.</h2>
+                <label>Имя<input type="text" name="name" placeholder="Как к тебе обращаться" autocomplete="name" minlength="2" maxlength="60" required></label>
+                <label>Email<input type="email" name="email" placeholder="name@example.com" autocomplete="email" required></label>
+                <label>Пароль<input type="password" name="password" placeholder="Не менее 8 символов" autocomplete="new-password" minlength="8" required></label>
+                <button class="account-submit" type="submit">СОЗДАТЬ АККАУНТ <span>↗</span></button>
+                <p class="account-message" aria-live="polite"></p>
+            </form>
+            <a class="account-back" href="index.html">← вернуться на главную</a>
+        </section>
+
+        <section class="accident-note">
+            <div class="accident-heading">
+                <span>ВАЖНО ЗНАТЬ / ПАМЯТКА</span>
+                <h2>Что делать,<br><em>если произошло ДТП?</em></h2>
+                <p>Сохрани спокойствие. Главное - безопасность людей и правильная фиксация происшествия.</p>
+            </div>
+            <ol class="accident-steps">
+                <li><b>Остановись и включи аварийку.</b><span>Не перемещай автомобиль и предметы, связанные с происшествием, кроме случаев, когда это необходимо для безопасности или предусмотрено правилами.</span></li>
+                <li><b>Выставь знак аварийной остановки.</b><span>Сделай это на безопасном расстоянии в соответствии с ПДД. Будь осторожен рядом с проезжей частью.</span></li>
+                <li><b>Проверь, есть ли пострадавшие.</b><span>Если кто-то ранен, немедленно позвони 112, сообщи место и характер происшествия. Окажи посильную первую помощь, если умеешь.</span></li>
+                <li><b>Не покидай место ДТП.</b><span>Не употребляй алкоголь и не меняй положение автомобиля без необходимости. Следуй указаниям экстренных служб.</span></li>
+                <li><b>Зафиксируй обстоятельства.</b><span>Если это безопасно, сфотографируй положение машин, повреждения, номера и дорожную обстановку. Обменяйся данными с участниками.</span></li>
+                <li><b>Оформи происшествие по правилам.</b><span>Вызови полицию, если это требуется. Европротокол оформляй только когда выполнены все установленные законом условия.</span></li>
+            </ol>
+            <p class="accident-warning">Памятка носит общий информационный характер. В экстренной ситуации звони 112 и выполняй указания диспетчера и полиции. Правила оформления ДТП зависят от страны.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a class="logo" href="index.html">АвтоГид</a>
+        <p>АвтоГид - твой помощник в мире автомобилей.<br>© 2026 АвтоГид. Информационный проект для начинающих водителей.</p>
+    </footer>
+</body>
+</html>

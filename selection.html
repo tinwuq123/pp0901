@@ -7,6 +7,7 @@
     <meta name="description" content="Подбери первую машину с помощью АвтоГида.">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <script src="site-auth.js" defer></script>
 </head>
 <body>
     <header class="header">
@@ -16,7 +17,7 @@
             <a href="about.html">о нас</a>
             <a class="active" href="selection.html">подбор</a>
             <a href="preparation.html">подготовка</a>
-            <a class="login" href="index.html#login">войти</a>
+            <a class="login" href="login.html">войти</a>
         </nav>
     </header>
 
@@ -121,6 +122,10 @@
                 <div class="results-heading"><span class="section-kicker">03 / ТВОЯ ПОДБОРКА</span><h2>Вот с чего можно начать.</h2><p id="resultIntro">Мы подобрали варианты под твои ответы.</p></div>
                 <div class="results-list" id="resultsList"></div>
                 <p class="pick-warning">Изображения используются как иллюстрации классов автомобилей, а цены - ориентировочные учебные значения. Реальная стоимость зависит от года, состояния, пробега и региона. Перед покупкой проверь автомобиль и документы.</p>
+                <div class="pick-save-box">
+                    <button class="pick-save" id="savePick" type="button" hidden>СОХРАНИТЬ ПОДБОР В КАБИНЕТ <span>↗</span></button>
+                    <p class="pick-save-note" id="savePickNote" aria-live="polite"></p>
+                </div>
                 <button class="pick-again" id="pickAgain" type="button">ПРОЙТИ ЕЩЁ РАЗ ↻</button>
             </section>
         </section>
