@@ -454,7 +454,11 @@ body {
 
 @media (max-width: 480px) {
     .header {
-        padding: 0 clamp(10px, 3vw, 18px);
+        padding: 10px clamp(10px, 3vw, 18px);
+        height: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
     }
 
     .logo {
@@ -469,15 +473,16 @@ body {
     }
 
     .navigation {
-        gap: clamp(5px, 1.6vw, 10px);
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: clamp(7px, 2vw, 12px);
     }
 
     .navigation a {
-        font-size: clamp(9px, 2.4vw, 10px);
-    }
-
-    .navigation a:nth-child(2) {
-        display: none;
+        display: inline-block;
+        font-size: clamp(9px, 2.4vw, 11px);
     }
 
     .cars-section {
