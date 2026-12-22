@@ -519,7 +519,9 @@ async function start() {
         await db.query('SELECT 1');
         await ensureSchema();
         await ensureAdmin();
-        app.listen(PORT, () => console.log(`АвтоГид запущен: http://localhost:${PORT}`));
+        app.listen(PORT, '0.0.0.0', () => {
+    console.log(`АвтоГид запущен на порту ${PORT}`);
+});
     } catch (error) {
         if (error.code === 'ER_NO_SUCH_TABLE') {
             console.error('База подключена, но в ней нет обязательной таблицы:', error.message);
