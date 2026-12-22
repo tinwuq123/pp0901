@@ -21,10 +21,14 @@ const db = mysql.createPool({
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME || 'autogid',
+    ssl: process.env.NODE_ENV === 'production'
+        ? { minVersion: 'TLSv1.2' }
+        : undefined,
     waitForConnections: true,
     connectionLimit: 10,
     charset: 'utf8mb4'
 });
+
 
 function createToken(user) {
     return jwt.sign(
