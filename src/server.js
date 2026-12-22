@@ -9,7 +9,8 @@ const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const ROOT = __dirname;
+const ROOT = path.join(__dirname, '..');
+const PUBLIC = path.join(ROOT, 'public');
 
 app.use(express.json());
 app.use(cookieParser());
@@ -501,17 +502,17 @@ app.delete('/api/admin/cars/:id', authRequired, adminRequired, async (req, res) 
 });
 
 app.get(['/selection.html', '/preparation.html', '/account.html'], pageAuthRequired, (req, res) => {
-    res.sendFile(path.join(ROOT, req.path));
+    res.sendFile(path.join(PUBLIC, req.path));
 });
 
 app.get('/admin.html', pageAuthRequired, (req, res) => {
     if (req.user.role !== 'admin') {
         return res.redirect('/account.html?denied=1');
     }
-    res.sendFile(path.join(ROOT, 'admin.html'));
+    res.sendFile(path.join(PUBLIC, 'admin.html'));
 });
 
-app.use(express.static(ROOT));
+app.use(express.static(PUBLIC));
 
 async function start() {
     try {

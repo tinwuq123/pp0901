@@ -2,11 +2,11 @@
   "name": "autogid",
   "version": "1.0.0",
   "description": "АвтоГид — веб-приложение для начинающих водителей",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
-  },
+  "main": "src/server.js",
+"scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+},
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "cookie-parser": "^1.4.7",
